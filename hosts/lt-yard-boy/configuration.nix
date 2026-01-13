@@ -46,18 +46,14 @@
 
   homebrew = {
     casks = [
+      "languagetool"
       "ghostty"
       "discord"
       "docker"
       "gimp"
       "inkscape"
       "nightshade"
-      "obs"
-      "obs-backgroundremoval"
-      "steam"
-      "tor-browser"
       "vlc"
-      "winbox"
     ];
 
     brews = [

@@ -1,21 +1,29 @@
 {
   pkgs,
-  options,
-  config,
   lib,
+  options,
   ...
 }:
 {
   users.users.esauder = {
     shell = pkgs.fish;
     home = if pkgs.stdenv.isLinux then "/home/esauder" else "/Users/esauder";
-    extraGroups = [
-      "wheel"
-      "audio"
-      "realtime"
-    ];
-    isNormalUser = true;
+  }
+  // lib.optionalAttrs (pkgs.stdenv.isLinux) {
+    users.users.esauder = {
+      isNormalUser = true;
+      extraGroups = [
+        "wheel"
+        "audio"
+        "realtime"
+      ];
+    };
   };
+  system =
+    { }
+    // lib.optionalAttrs (options ? system.primaryUser) {
+      primaryUser = "esauder";
+    };
   # //
   # lib.optionalAttrs (options?system.activationScripts.applications.text) {
   #     system.activationScripts.applications.text = lib.mkForce ''
