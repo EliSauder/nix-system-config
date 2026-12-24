@@ -5,25 +5,12 @@
   options,
   ...
 }:
-let
-  isLinux = options ? i18n;
-in
 {
   imports = [
-    ./boot/systemd.nix
-    ./boot/kernelOptions.nix
-    ./networkingsvcs.nix
-    ./timesync.nix
-    ./sound.nix
     ./sys-packages.nix
     ./environmentVariables.nix
-    ./bluetooth.nix
-    ./i18n.nix
     ./1password.nix
-    ./dconf.nix
     ./firefox.nix
-    ./security.nix
-    ./browser-connector.nix
     ./winbox.nix
     ./steam.nix
     ./discord.nix
@@ -33,10 +20,7 @@ in
     ./tor-browser.nix
   ];
 
-  bootmng.systemd.enable = pkgs.stdenv.isLinux;
-
   prog.onepassword.enable = true;
-  prog.dconf.enable = true;
   prog.firefox.enable = true;
   prog.winbox.enable = true;
 
@@ -46,10 +30,6 @@ in
   prog.inkscape.enable = true;
   prog.obs-studio.enable = true;
   prog.tor-browser.enable = true;
-
-  timesync.enable = true;
-  pipewire.enable = true;
-  networkingsvcs.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"

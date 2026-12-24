@@ -8,7 +8,7 @@
 }:
 {
   imports = [
-    ./../../modules/sharedconfigs.nix
+    ./../../modules/shared-darwin.nix
     ./../../users/esauder.nix
   ];
   # List packages installed in system profile. To search by name, run:
@@ -46,18 +46,14 @@
 
   homebrew = {
     casks = [
+      "languagetool"
       "ghostty"
       "discord"
       "docker"
       "gimp"
       "inkscape"
       "nightshade"
-      "obs"
-      "obs-backgroundremoval"
-      "steam"
-      "tor-browser"
       "vlc"
-      "winbox"
     ];
 
     brews = [

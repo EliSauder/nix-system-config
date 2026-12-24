@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  options,
   ...
 }:
 let
@@ -14,17 +15,23 @@ in
     libreoffice.enable = lib.mkEnableOption "Enable libreoffice";
   };
 
-  config =
-    lib.mkIf cfg.enable {
+  config = lib.mkIf cfg.enable (
+    {
       environment.systemPackages = [
         pkgs.hunspell
         pkgs.hunspellDicts.en_US
       ];
     }
-    // lib.mkIf (cfg.enable && isLinux) {
+    // lib.mkIf isLinux {
       environment.systemPackages = [
         pkgs.libreoffice-qt6
       ];
-    };
-
+    }
+    // lib.optionalAttrs (options ? homebrew.casks) {
+      homebrew.casks = [
+        "libreoffice"
+        "libreoffice-language-pack"
+      ];
+    }
+  );
 }
