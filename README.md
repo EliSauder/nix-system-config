@@ -1,0 +1,36 @@
+# nix-system-config
+
+System configurations for NixOS and macOS (nix-darwin), organised like the dotfiles: a machine lists what it is **used for**, and each use turns on programs and services.
+
+## Machines and uses
+
+`flake.nix` lists the machines. A machine's name is also its host name and its directory in `hosts/`.
+
+| Use | What it is | Platforms |
+|---|---|---|
+| `general` | Shells, nix settings, command-line basics; on NixOS also boot, network and time. Every machine has it, unlisted | both |
+| `desktop` | Graphical applications and fonts; on NixOS also Hyprland, sound, Bluetooth, NetworkManager | both |
+| `personal` | Steam, Discord, OBS, Tor Browser, Syncthing | both |
+| `development` | Compilers, debuggers, build tools, WinBox | both |
+| `audio` | musnix, yabridge | NixOS |
+| `server` | Headless: SSH with keys only, systemd-networkd, never sleeps. Not together with `desktop` | NixOS |
+| `storage` | SAS/SATA disk tools | NixOS |
+
+## Layout
+
+| Path | What |
+|---|---|
+| `platforms/` | What every NixOS machine, or every Mac, starts from |
+| `modules/default.nix` | Turns `uses` into `module.<use>.enable` |
+| `modules/uses/` | One file per use; `-linux` and `-darwin` files hold a platform's part |
+| `modules/programs/` | `prog.<name>.enable` |
+| `modules/services/`, `system/`, `hardware/`, `ui/` | `svc.`, `sys.`, `hw.` and `ui.<name>.enable` (NixOS) |
+| `hosts/<name>/` | Only what is particular to that machine |
+| `users/` | Users |
+
+Modules are always imported and do nothing until enabled. `distro` (`nixos` or `darwin`) is a module argument: use it with `lib.optionalAttrs` for options only one platform has. Join `lib.mkIf` sections with `lib.mkMerge`, never `//`, which silently drops one side. A module that needs an unfree package adds its name to `modules.unfree`.
+
+## Adding a machine
+
+1. Add it to `flake.nix` with its `uses`.
+2. Create `hosts/<name>/configuration.nix` with its `system.stateVersion` and, on NixOS, `hardware-configuration.nix`.

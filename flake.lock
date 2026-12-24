@@ -33,19 +33,35 @@
         "type": "github"
       }
     },
+    "aspect": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780243919,
+        "narHash": "sha256-h0fne7ucWNBq9SbZHH8lqI14KX8mL2S86N5F3X1ZHDU=",
+        "owner": "aspect-build",
+        "repo": "homebrew-aspect",
+        "rev": "593a5c238f3577141e98d56e42e8e75d4743763a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aspect-build",
+        "repo": "homebrew-aspect",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1781226006,
-        "narHash": "sha256-w4ZTuOnhYiDxjaynrMTASzp802QblBWmo3wpB8wVN4Y=",
+        "lastModified": 1779646357,
+        "narHash": "sha256-rnnAaESXxItX4D9xCMGvs3hfDBjbbTYht7OluRcvT8k=",
         "owner": "Homebrew",
         "repo": "brew",
-        "rev": "109191be4988470b51a60a5ef1998520aa24c01b",
+        "rev": "10a163ac127624caa80cc5cc5a705e97f3615b0e",
         "type": "github"
       },
       "original": {
         "owner": "Homebrew",
-        "ref": "6.0.1",
+        "ref": "5.1.14",
         "repo": "brew",
         "type": "github"
       }
@@ -63,6 +79,22 @@
       "original": {
         "owner": "NixOS",
         "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "fx-upscale": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1765397518,
+        "narHash": "sha256-zp0wLOODb3Ov8rh/8vm+QXQ+gu3GqN/63+T3jCRuddE=",
+        "owner": "finnvoor",
+        "repo": "fx-upscale",
+        "rev": "6655b34a968375d8914896485d13cb4c1797052c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "finnvoor",
+        "repo": "fx-upscale",
         "type": "github"
       }
     },
@@ -483,15 +515,15 @@
         "brew-src": "brew-src"
       },
       "locked": {
-        "lastModified": 1781389246,
-        "narHash": "sha256-ORqLAo/hoJdsZC7UPAuEHev6S0+XIqKEC7vjo5prz1k=",
-        "owner": "zhaofengli-wip",
+        "lastModified": 1780492467,
+        "narHash": "sha256-zMEJwtQPmsPPgPczFkyjWHgd1z0HagOPS2Wt2WDYLJY=",
+        "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "de7953a08ed4bb9245be043e468561c17b89130d",
+        "rev": "562332f97de9f5ba51aa647d70462e88222b2988",
         "type": "github"
       },
       "original": {
-        "owner": "zhaofengli-wip",
+        "owner": "zhaofengli",
         "repo": "nix-homebrew",
         "type": "github"
       }
@@ -585,6 +617,8 @@
     },
     "root": {
       "inputs": {
+        "aspect": "aspect",
+        "fx-upscale": "fx-upscale",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "hyprland": "hyprland",

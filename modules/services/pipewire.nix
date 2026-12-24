@@ -6,11 +6,11 @@
   ...
 }:
 let
-  cfg = config.pipewire;
+  cfg = config.svc.pipewire;
 in
 {
   options = {
-    pipewire.enable = lib.mkEnableOption "Enable pipewire";
+    svc.pipewire.enable = lib.mkEnableOption "Enable pipewire";
   };
   config = lib.mkIf cfg.enable {
     services.avahi.enable = true;

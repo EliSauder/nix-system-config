@@ -1,20 +1,29 @@
-{ config, lib, pkgs, options, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  options,
+  ...
+}:
 let
-    cfg = config.tzupdate;
-in {
+  cfg = config.svc.tzupdate;
+in
+{
   options = {
-    tzupdate.enable = lib.mkEnableOption "Enable updating timezones automatically";
+    svc.tzupdate.enable = lib.mkEnableOption "Enable updating timezones automatically";
   };
   config = lib.mkIf cfg.enable {
+    # tzupdate sets it
+    time.timeZone = null;
 
     services.tzupdate.enable = true;
 
     systemd.timers."tzupdate-timer" = {
       wantedBy = [ "timers.target" ];
       timerConfig = {
-         OnBootSec = "2m";
-         OnCalendar = "daily";
-         Persistent = true;
+        OnBootSec = "2m";
+        OnCalendar = "daily";
+        Persistent = true;
       };
     };
 
