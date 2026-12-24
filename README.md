@@ -30,6 +30,17 @@ System configurations for NixOS and macOS (nix-darwin), organised like the dotfi
 
 Modules are always imported and do nothing until enabled. `distro` (`nixos` or `darwin`) is a module argument: use it with `lib.optionalAttrs` for options only one platform has. Join `lib.mkIf` sections with `lib.mkMerge`, never `//`, which silently drops one side. A module that needs an unfree package adds its name to `modules.unfree`.
 
+## Rebuilding
+
+`systembuild` rebuilds the machine it runs on from its own checkout and switches to it, as `homebuild` does for the dotfiles. It uses `/etc/nix-darwin` on a Mac and `/etc/nixos` on NixOS (`prog.systembuild.flakeDir` changes that), and passes extra arguments on.
+
+A machine gets the command from its first rebuild with this configuration:
+
+```
+sudo darwin-rebuild switch --flake /private/etc/nix-darwin#lt-yard-boy
+nixos-rebuild switch --sudo --flake /etc/nixos#<name>
+```
+
 ## Adding a machine
 
 1. Add it to `flake.nix` with its `uses`.

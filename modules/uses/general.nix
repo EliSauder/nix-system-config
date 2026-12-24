@@ -21,6 +21,8 @@ in
     ];
     nix.gc.automatic = true;
 
+    prog.systembuild.enable = true;
+
     programs.zsh.enable = true;
     programs.fish.enable = true;
     programs.tmux.enable = true;

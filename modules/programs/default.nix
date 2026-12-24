@@ -7,6 +7,7 @@
     ./libreoffice
     ./obs-studio
     ./steam
+    ./systembuild
     ./tor-browser
     ./winbox
     ./wine
