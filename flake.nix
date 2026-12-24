@@ -40,10 +40,6 @@
       url = "github:aspect-build/homebrew-aspect";
       flake = false;
     };
-    fx-upscale = {
-      url = "github:finnvoor/fx-upscale";
-      flake = false;
-    };
   };
 
   outputs =

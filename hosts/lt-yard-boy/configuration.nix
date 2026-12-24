@@ -5,9 +5,9 @@
 
   homebrew = {
     casks = [
-      "languagetool"
+      "languagetool-desktop"
       "ghostty"
-      "docker"
+      "docker-desktop"
       "nightshade"
     ];
 
@@ -15,7 +15,7 @@
       "colima"
       "proctools"
       "qemu"
-      "aspect"
+      "aspect-build/aspect/aspect"
       "bazel"
       "mkvtoolnix"
       "fx-upscale"

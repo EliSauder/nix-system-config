@@ -2,6 +2,7 @@
 {
   config,
   inputs,
+  lib,
   uses,
   username,
   ...
@@ -25,13 +26,15 @@
     enable = true;
     enableRosetta = true;
     user = username;
+    # Homebrew only finds a tap whose folder is named homebrew-<tap>
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
-      "aspect-build/aspect" = inputs.aspect;
-      "finnvoor/tools" = inputs.fx-upscale;
+      "aspect-build/homebrew-aspect" = inputs.aspect;
     };
     mutableTaps = false;
+    # Homebrew ignores what other people's taps offer until it is trusted
+    trust.formulae = [ "aspect-build/aspect/aspect" ];
   };
 
   homebrew = {
@@ -50,4 +53,11 @@
       cleanup = "zap";
     };
   };
+
+  # Homebrew's post-install steps need this folder. nix-homebrew doesn't create
+  # it, and Homebrew can't, because root owns the prefix. This runs after
+  # nix-homebrew's setup (mkBefore) and before the bundle.
+  system.activationScripts.homebrew.text = lib.mkOrder 750 ''
+    /usr/bin/install -d -o ${username} -g admin -m 775 ${config.homebrew.prefix}/libexec
+  '';
 }
