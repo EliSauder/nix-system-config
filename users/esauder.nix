@@ -21,4 +21,10 @@
 }
 // lib.optionalAttrs isDarwin {
   system.primaryUser = "esauder";
+
+  module.general.users = {
+    esauder.trusted = true;
+    # esauder's new name
+    emarusawa.trusted = true;
+  };
 }
