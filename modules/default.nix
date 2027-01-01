@@ -40,7 +40,7 @@ in
     };
     username = lib.mkOption {
       type = lib.types.str;
-      default = "esauder";
+      default = "emarusawa";
       description = "The machine's main user.";
     };
     unfree = lib.mkOption {
