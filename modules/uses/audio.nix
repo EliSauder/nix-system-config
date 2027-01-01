@@ -15,6 +15,7 @@ in
   config = lib.mkIf cfg.enable (
     lib.optionalAttrs (distro == "nixos") {
       musnix.enable = true;
+      prog.vstenv.enable = true;
 
       environment.systemPackages = with pkgs; [
         yabridge
