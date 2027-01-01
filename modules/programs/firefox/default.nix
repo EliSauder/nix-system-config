@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  isDarwin,
   isLinux,
   ...
 }:
@@ -13,8 +14,13 @@ in
 
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
-      { environment.systemPackages = [ pkgs.firefox ]; }
+      # 1Password only talks to a browser with its vendor's signature. Nix has to
+      # wrap Firefox, which breaks that signature, so Macs use Mozilla's own build.
+      # Taking this cask out again makes Homebrew's "zap" cleanup delete the
+      # Firefox profiles too.
+      (lib.optionalAttrs isDarwin { homebrew.casks = [ "firefox" ]; })
       (lib.optionalAttrs isLinux {
+        environment.systemPackages = [ pkgs.firefox ];
         programs.firefox = {
           enable = true;
           preferences = {
