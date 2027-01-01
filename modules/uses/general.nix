@@ -9,7 +9,9 @@ let
   cfg = config.module.general;
 in
 {
-  imports = lib.optional isLinux ./general-linux.nix;
+  imports = [
+    (if isLinux then ./general-linux.nix else ./general-darwin.nix)
+  ];
 
   options.module.general.enable = lib.mkEnableOption "what every machine has";
 
