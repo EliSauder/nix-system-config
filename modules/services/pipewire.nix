@@ -32,14 +32,25 @@ in
         ];
       };
 
-      #extraConfig.pipewire."92-low-latency" = {
-      #  "context.properties" = {
-      #    "default.clock.rate" = 48000;
-      #    "default.clock.quantum" = 512;
-      #    "default.clock.min-quantum" = 128;
-      #    "default.clock.max-quantum" = 512;
-      #  };
-      #};
+      # 96 kHz unless what is playing has another of these rates. The buffer sizes
+      # are PipeWire's defaults doubled: they are counted at the default rate, so
+      # this keeps the latency they have at 48 kHz. PipeWire scales them with the rate.
+      extraConfig.pipewire."92-sample-rates" = {
+        "context.properties" = {
+          "default.clock.rate" = 96000;
+          "default.clock.allowed-rates" = [
+            44100
+            48000
+            88200
+            96000
+            176400
+            192000
+          ];
+          "default.clock.quantum" = 2048;
+          "default.clock.min-quantum" = 64;
+          "default.clock.max-quantum" = 4096;
+        };
+      };
 
       #extraConfig.pipewire-pulse."92-low-latency" = {
       #  "context.properties" = {
