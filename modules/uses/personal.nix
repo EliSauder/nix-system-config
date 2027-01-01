@@ -1,30 +1,18 @@
 # Games, chat and other things that aren't work.
-{
-  config,
-  lib,
-  isLinux,
-  ...
-}:
+{ config, lib, ... }:
 let
   cfg = config.module.personal;
 in
 {
   options.module.personal.enable = lib.mkEnableOption "personal applications";
 
-  config = lib.mkIf cfg.enable (
-    lib.mkMerge [
-      {
-        prog.steam.enable = true;
-        prog.discord.enable = true;
-        prog.obs-studio.enable = true;
-        prog.tor-browser.enable = true;
-      }
-      (lib.optionalAttrs isLinux {
-        services.syncthing = {
-          enable = true;
-          openDefaultPorts = true;
-        };
-      })
-    ]
-  );
+  config = lib.mkIf cfg.enable {
+    prog.steam.enable = true;
+    prog.discord.enable = true;
+    prog.obs-studio.enable = true;
+    prog.tor-browser.enable = true;
+
+    # Syncthing itself comes from the dotfiles
+    sys.syncthingFirewall.enable = true;
+  };
 }

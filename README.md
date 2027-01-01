@@ -10,7 +10,7 @@ System configurations for NixOS and macOS (nix-darwin), organised like the dotfi
 |---|---|---|
 | `general` | Shells, nix settings, command-line basics; on NixOS also boot, network and time. Every machine has it, unlisted | both |
 | `desktop` | Graphical applications and fonts; on NixOS also Hyprland, sound, Bluetooth, NetworkManager | both |
-| `personal` | Steam, Discord, OBS, Tor Browser, Syncthing | both |
+| `personal` | Steam, Discord, OBS, Tor Browser; lets Syncthing (from the dotfiles) through the firewall | both |
 | `development` | Compilers, debuggers, build tools, WinBox | both |
 | `audio` | musnix, and what Windows plugins (vstenv, from the dotfiles) need from the system | NixOS |
 | `server` | Headless: SSH with keys only, systemd-networkd, never sleeps. Not together with `desktop` | NixOS |

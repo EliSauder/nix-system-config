@@ -2,6 +2,7 @@
 {
   imports = [
     ./fonts.nix
+    ./syncthing-firewall.nix
   ]
   ++ lib.optionals isLinux [
     ./boot.nix
