@@ -32,9 +32,13 @@ in
         ];
       };
 
-      # 96 kHz unless what is playing has another of these rates. The buffer sizes
-      # are PipeWire's defaults doubled: they are counted at the default rate, so
-      # this keeps the latency they have at 48 kHz. PipeWire scales them with the rate.
+      # 96 kHz unless what is playing has another of these rates.
+      #
+      # A quantum is the number of samples handled at a time, so quantum / rate is
+      # the latency. These are PipeWire's own defaults, which are meant for 48 kHz
+      # (1024, at least 32, at most 2048: src/pipewire/settings.c), doubled because
+      # the rate is. That keeps its latency: 21 ms, at least 0.7, at most 43.
+      # PipeWire scales them when it switches to another rate.
       extraConfig.pipewire."92-sample-rates" = {
         "context.properties" = {
           "default.clock.rate" = 96000;
