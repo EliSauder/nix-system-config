@@ -2,7 +2,6 @@
 {
   config,
   lib,
-  pkgs,
   isLinux,
   ...
 }:
@@ -23,26 +22,24 @@ in
     prog.wezterm.enable = true;
     prog.ffmpeg.enable = true;
 
-    fonts.packages = with pkgs; [
-      nerd-fonts.fira-code
-      noto-fonts-lgc-plus
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-      noto-fonts-color-emoji
-      unifont
-      iosevka
-      unifont_upper
-      freefont_ttf
-      liberation_ttf
-      fira
-      fira-code
-      fira-code-symbols
-      fira-sans
-      fira-go
-      fira-math
-      gyre-fonts
-      ipafont
-      kochi-substitute
-    ];
+    sys.fonts = {
+      enable = true;
+      categories = [
+        "nerdfont"
+        "programming"
+        "text"
+        "math"
+        "emoji"
+        "fallback"
+      ];
+      scripts = [
+        "latin"
+        "greek"
+        "cyrillic"
+        "chinese"
+        "japanese"
+        "korean"
+      ];
+    };
   };
 }

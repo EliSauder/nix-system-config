@@ -23,11 +23,11 @@ in
   imports = [
     ./uses
     ./programs
+    ./system
   ]
   ++ lib.optionals isLinux [
     ./hardware
     ./services
-    ./system
     ./ui
   ];
 

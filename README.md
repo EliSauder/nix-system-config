@@ -24,7 +24,7 @@ System configurations for NixOS and macOS (nix-darwin), organised like the dotfi
 | `modules/default.nix` | Turns `uses` into `module.<use>.enable` |
 | `modules/uses/` | One file per use; `-linux` and `-darwin` files hold a platform's part |
 | `modules/programs/` | `prog.<name>.enable` |
-| `modules/services/`, `system/`, `hardware/`, `ui/` | `svc.`, `sys.`, `hw.` and `ui.<name>.enable` (NixOS) |
+| `modules/services/`, `system/`, `hardware/`, `ui/` | `svc.`, `sys.`, `hw.` and `ui.<name>.enable`; NixOS only, except some of `system/` (fonts, the firewall for Syncthing) |
 | `hosts/<name>/` | Only what is particular to that machine |
 | `users/` | Users |
 
