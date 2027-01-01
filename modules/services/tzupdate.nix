@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, options, ... }:
 let
     cfg = config.tzupdate;
 in {
@@ -17,6 +17,7 @@ in {
          Persistent = true;
       };
     };
+
     systemd.services."tzupdate-timer" = {
       script = "systemctl start tzupdate.service";
       serviceConfig = {

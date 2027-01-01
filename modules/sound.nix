@@ -1,21 +1,26 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./services/pipewire.nix
   ];
 
-  environment.systemPackages = with pkgs; [
-      zita-alsa-pcmi
-      jack-example-tools
+  environment.systemPackages =
+    with pkgs;
+    (pkgs.lib.optionals pkgs.stdenv.isLinux [
       qpwgraph
       pavucontrol
       yabridge
       yabridgectl
-  ];
+    ]);
 
   #musnix = {
   #    enable = true;
-  #    alsaSeq.enable = true;
+  #    alsa‘zita-alsa-pcmi-0.6.1’Seq.enable = true;
   #    rtcqs.enable = true;
   #    rtirq.enable = true;
   #};

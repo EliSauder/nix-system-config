@@ -1,51 +1,58 @@
-{ config, lib, pkgs, inputs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    ## Groups of packages
-    toybox # unix command line utilities
-    ## Individual packages
-    # Editors
-    vim 
-    neovim
-    nano
-    # Utilities
-    wget
-    curl
-    git
-    tree
-    openssl
-    openssh
-    unzip
-    zip
-    p7zip
-    # Build
-    libgcc
-    gdb
-    glib
-    clang
-    lldb
-    cmake
-    gnumake
-    ninja
-    jdk
-    python3
-    # Terminal
-    zsh
-    tmux
-    # Applications
-    pavucontrol
-    kitty
-    firefox
-    vlc
-    mpv
-    # Other
-    libdrm
-    ffmpeg
-    # UI
-    layan-gtk-theme
-    layan-kde
-    tela-icon-theme
-  ];
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
+{
+  environment.systemPackages =
+    with pkgs;
+    [
+      ## Groups of packages
+      toybox # unix command line utilities
+      ## Individual packages
+      # Editors
+      vim
+      neovim
+      nano
+      # Utilities
+      wget
+      curl
+      git
+      tree
+      openssl
+      openssh
+      unzip
+      zip
+      p7zip
+      # Build
+      gdb
+      glib
+      clang
+      lldb
+      cmake
+      gnumake
+      ninja
+      jdk
+      python3
+      # Terminal
+      fish
+      tmux
+      # Applications
+      wezterm
+      firefox
+      mpv
+      # Other
+      ffmpeg
+      # UI
+    ]
+    ++ (pkgs.lib.optionals pkgs.stdenv.isLinux [
+      libgcc
+      pavucontrol
+      vlc
+      libdrm
+    ]);
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
     noto-fonts-lgc-plus
@@ -53,6 +60,7 @@
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     unifont
+    iosevka
     unifont_upper
     freefont_ttf
     liberation_ttf
