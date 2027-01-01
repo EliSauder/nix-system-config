@@ -18,8 +18,8 @@ in
     services.pipewire = {
       enable = true;
       pulse.enable = true;
-      alsa.enable = false;
-      alsa.support32Bit = false;
+      alsa.enable = true;
+      alsa.support32Bit = true;
       jack.enable = true;
       wireplumber.enable = true;
 
