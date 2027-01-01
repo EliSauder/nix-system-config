@@ -10,7 +10,6 @@
     ./steam
     ./systembuild
     ./tor-browser
-    ./vstenv
     ./winbox
     ./wine
   ];

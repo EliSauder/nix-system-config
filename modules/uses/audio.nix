@@ -14,9 +14,13 @@ in
   config = lib.mkIf cfg.enable (
     lib.optionalAttrs isLinux {
       musnix.enable = true;
-      # No yabridge here: vstenv installs its own, built for its Wine, and would
-      # pick up a system-wide one instead.
-      prog.vstenv.enable = true;
+      svc.pipewire.enable = true;
+
+      # For Windows plugins. vstenv, which runs them, is installed from the
+      # dotfiles. No yabridge here: vstenv brings its own, built for its Wine,
+      # and would pick up a system-wide one instead.
+      sys.ntsync.enable = true;
+      hw.native-instruments.enable = true;
     }
   );
 }
