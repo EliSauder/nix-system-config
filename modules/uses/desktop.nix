@@ -20,11 +20,8 @@ in
     prog.firefox.enable = true;
     prog.libreoffice.enable = true;
     prog.inkscape.enable = true;
-
-    environment.systemPackages = with pkgs; [
-      wezterm
-      ffmpeg
-    ];
+    prog.wezterm.enable = true;
+    prog.ffmpeg.enable = true;
 
     fonts.packages = with pkgs; [
       nerd-fonts.fira-code
