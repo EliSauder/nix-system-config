@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.prog.onepassword.enable = lib.mkEnableOption "1Password";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       modules.unfree = [
         "1password"
         "1password-cli"

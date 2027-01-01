@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -14,7 +14,7 @@ in
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       { environment.systemPackages = [ pkgs.firefox ]; }
-      (lib.optionalAttrs (distro == "nixos") {
+      (lib.optionalAttrs isLinux {
         programs.firefox = {
           enable = true;
           preferences = {

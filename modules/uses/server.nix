@@ -5,7 +5,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -15,7 +15,7 @@ in
   options.module.server.enable = lib.mkEnableOption "a headless server";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       svc.openssh.enable = true;
 
       sys.networking = {

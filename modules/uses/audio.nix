@@ -2,7 +2,7 @@
 {
   config,
   lib,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.module.audio.enable = lib.mkEnableOption "music production";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       musnix.enable = true;
       # No yabridge here: vstenv installs its own, built for its Wine, and would
       # pick up a system-wide one instead.

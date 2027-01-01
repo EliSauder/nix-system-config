@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -20,7 +20,7 @@ in
         ];
       }
       (
-        if distro == "nixos" then
+        if isLinux then
           { environment.systemPackages = [ pkgs.libreoffice-qt6 ]; }
         else
           {

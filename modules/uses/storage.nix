@@ -4,7 +4,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -14,7 +14,7 @@ in
   options.module.storage.enable = lib.mkEnableOption "disk tools";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       environment.systemPackages = with pkgs; [
         sg3_utils
         lsscsi

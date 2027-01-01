@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  distro,
   ...
 }:
 let
@@ -11,10 +10,8 @@ in
 {
   options.prog.discord.enable = lib.mkEnableOption "Discord";
 
-  config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
-      modules.unfree = [ "discord" ];
-      environment.systemPackages = [ pkgs.discord ];
-    }
-  );
+  config = lib.mkIf cfg.enable {
+    modules.unfree = [ "discord" ];
+    environment.systemPackages = [ pkgs.discord ];
+  };
 }

@@ -2,7 +2,7 @@
 {
   config,
   lib,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -19,7 +19,7 @@ in
         prog.obs-studio.enable = true;
         prog.tor-browser.enable = true;
       }
-      (lib.optionalAttrs (distro == "nixos") {
+      (lib.optionalAttrs isLinux {
         services.syncthing = {
           enable = true;
           openDefaultPorts = true;

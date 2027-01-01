@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.prog.obs-studio.enable = lib.mkEnableOption "OBS, with a virtual camera on NixOS";
 
   config = lib.mkIf cfg.enable (
-    if distro == "nixos" then
+    if isLinux then
       {
         programs.obs-studio = {
           enable = true;

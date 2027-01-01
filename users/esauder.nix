@@ -1,15 +1,16 @@
 {
   lib,
   pkgs,
-  distro,
+  isDarwin,
+  isLinux,
   ...
 }:
 {
   users.users.esauder = {
     shell = pkgs.fish;
-    home = if distro == "darwin" then "/Users/esauder" else "/home/esauder";
+    home = if isDarwin then "/Users/esauder" else "/home/esauder";
   }
-  // lib.optionalAttrs (distro == "nixos") {
+  // lib.optionalAttrs isLinux {
     isNormalUser = true;
     extraGroups = [
       "wheel"
@@ -18,6 +19,6 @@
     ];
   };
 }
-// lib.optionalAttrs (distro == "darwin") {
+// lib.optionalAttrs isDarwin {
   system.primaryUser = "esauder";
 }

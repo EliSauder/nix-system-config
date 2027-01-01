@@ -28,7 +28,7 @@ System configurations for NixOS and macOS (nix-darwin), organised like the dotfi
 | `hosts/<name>/` | Only what is particular to that machine |
 | `users/` | Users |
 
-Modules are always imported and do nothing until enabled. `distro` (`nixos` or `darwin`) is a module argument: use it with `lib.optionalAttrs` for options only one platform has. Join `lib.mkIf` sections with `lib.mkMerge`, never `//`, which silently drops one side. A module that needs an unfree package adds its name to `modules.unfree`.
+Modules are always imported and do nothing until enabled. `isLinux` and `isDarwin` are module arguments: use them with `lib.optionalAttrs` for options only one platform has. `distro` (`nixos` or `darwin`) is one too, for the rare thing that depends on the distribution itself, such as the rebuild command. Join `lib.mkIf` sections with `lib.mkMerge`, never `//`, which silently drops one side. A module that needs an unfree package adds its name to `modules.unfree`.
 
 ## Rebuilding
 

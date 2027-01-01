@@ -45,9 +45,9 @@
   outputs =
     inputs@{ nixpkgs, nix-darwin, ... }:
     let
-      # What every module can take as an argument. `distro` is an argument
-      # rather than an option so that `imports` can depend on it: NixOS and
-      # nix-darwin don't have the same options.
+      # What every module can take as an argument. `isLinux`, `isDarwin` and
+      # `distro` are arguments rather than options so that `imports` can depend
+      # on them: NixOS and nix-darwin don't have the same options.
       specialArgs =
         {
           hostName,
@@ -64,6 +64,8 @@
             uses
             username
             ;
+          isLinux = nixpkgs.lib.hasSuffix "-linux" system;
+          isDarwin = nixpkgs.lib.hasSuffix "-darwin" system;
           pkgs-unstable = import inputs.nixpkgs-unstable { inherit system; };
         };
 

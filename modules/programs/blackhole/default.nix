@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  distro,
+  isDarwin,
   ...
 }:
 let
@@ -11,7 +11,7 @@ in
   options.prog.blackhole.enable = lib.mkEnableOption "BlackHole";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "darwin") {
+    lib.optionalAttrs isDarwin {
       homebrew.casks = [
         "blackhole-16ch"
       ];

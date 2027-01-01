@@ -7,7 +7,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -17,7 +17,7 @@ in
   options.prog.vstenv.enable = lib.mkEnableOption "the system settings vstenv needs";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       svc.pipewire.enable = true;
 
       # Wine's fast waits: Kontakt uses less CPU and stutters less

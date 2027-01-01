@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.prog.wine.enable = lib.mkEnableOption "Wine";
 
   config = lib.mkIf cfg.enable (
-    lib.optionalAttrs (distro == "nixos") {
+    lib.optionalAttrs isLinux {
       environment.systemPackages = [
         pkgs.wineWowPackages.stable
         pkgs.wine

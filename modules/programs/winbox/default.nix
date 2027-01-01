@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.prog.winbox.enable = lib.mkEnableOption "WinBox";
 
   config = lib.mkIf cfg.enable (
-    if distro == "nixos" then
+    if isLinux then
       {
         modules.unfree = [ "winbox" ];
         programs.winbox = {

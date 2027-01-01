@@ -3,14 +3,14 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
   cfg = config.module.general;
 in
 {
-  imports = lib.optional (distro == "nixos") ./general-linux.nix;
+  imports = lib.optional isLinux ./general-linux.nix;
 
   options.module.general.enable = lib.mkEnableOption "what every machine has";
 

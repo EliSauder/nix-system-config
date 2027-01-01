@@ -4,7 +4,7 @@
 {
   config,
   lib,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -24,7 +24,7 @@ in
     ./uses
     ./programs
   ]
-  ++ lib.optionals (distro == "nixos") [
+  ++ lib.optionals isLinux [
     ./hardware
     ./services
     ./system
@@ -66,8 +66,8 @@ in
     assertions =
       map
         (use: {
-          assertion = distro == "nixos" || !(has use);
-          message = "modules.uses: ${use} is only for NixOS";
+          assertion = isLinux || !(has use);
+          message = "modules.uses: ${use} is only for Linux";
         })
         [
           "audio"

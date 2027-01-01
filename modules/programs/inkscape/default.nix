@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -12,7 +12,7 @@ in
   options.prog.inkscape.enable = lib.mkEnableOption "Inkscape";
 
   config = lib.mkIf cfg.enable (
-    if distro == "nixos" then
+    if isLinux then
       {
         environment.systemPackages = [
           pkgs.inkscape-with-extensions

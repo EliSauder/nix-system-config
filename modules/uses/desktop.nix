@@ -3,7 +3,7 @@
   config,
   lib,
   pkgs,
-  distro,
+  isLinux,
   ...
 }:
 let
@@ -11,7 +11,7 @@ let
 in
 {
   imports = [
-    (if distro == "nixos" then ./desktop-linux.nix else ./desktop-darwin.nix)
+    (if isLinux then ./desktop-linux.nix else ./desktop-darwin.nix)
   ];
 
   options.module.desktop.enable = lib.mkEnableOption "graphical applications";
