@@ -47,7 +47,9 @@
     let
       # What every module can take as an argument. `isLinux`, `isDarwin` and
       # `distro` are arguments rather than options so that `imports` can depend
-      # on them: NixOS and nix-darwin don't have the same options.
+      # on them: NixOS and nix-darwin don't have the same options. A module can't
+      # use its own `pkgs.stdenv` for that: `pkgs` is made from the configuration,
+      # so which options it sets can't depend on `pkgs` (infinite recursion).
       specialArgs =
         {
           hostName,
@@ -64,8 +66,7 @@
             uses
             username
             ;
-          isLinux = nixpkgs.lib.hasSuffix "-linux" system;
-          isDarwin = nixpkgs.lib.hasSuffix "-darwin" system;
+          inherit (nixpkgs.legacyPackages.${system}.stdenv) isLinux isDarwin;
           pkgs-unstable = import inputs.nixpkgs-unstable { inherit system; };
         };
 
