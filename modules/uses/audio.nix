@@ -2,7 +2,6 @@
 {
   config,
   lib,
-  pkgs,
   distro,
   ...
 }:
@@ -15,12 +14,9 @@ in
   config = lib.mkIf cfg.enable (
     lib.optionalAttrs (distro == "nixos") {
       musnix.enable = true;
+      # No yabridge here: vstenv installs its own, built for its Wine, and would
+      # pick up a system-wide one instead.
       prog.vstenv.enable = true;
-
-      environment.systemPackages = with pkgs; [
-        yabridge
-        yabridgectl
-      ];
     }
   );
 }
