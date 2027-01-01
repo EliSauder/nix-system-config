@@ -1,25 +1,10 @@
-{ config, lib, inputs, pkgs, ... }:
-
 {
   imports = [
-      ./hardware-configuration.nix
-      ./../../modules/graphics/amd.nix
-      ./../../modules/sharedconfigs.nix
-      ./../../users/esauder.nix
-      ./../../modules/ui.nix
-    ];
+    ./hardware-configuration.nix
+  ];
 
-  greetd.enable = true;
-  hyprland.enable = true;
-  hyprland.useNvidia = false;
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  networkingsvcs.enable = true;
-  networkingsvcs.hostName = "dt-thinker-gear";
+  hw.amdgpu.enable = true;
 
   # Original NixInstalled Version (DO NOT CHANGE)
-  system.stateVersion = "24.05";
-
+  system.stateVersion = "24.05"; # Did you read the comment?
 }
-

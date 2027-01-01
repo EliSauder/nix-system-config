@@ -1,0 +1,33 @@
+{
+  imports = [
+    ./1password
+    ./blackhole
+    ./curl
+    ./discord
+    ./ffmpeg
+    ./firefox
+    ./fish
+    ./git
+    ./inkscape
+    ./libreoffice
+    ./nano
+    ./neovim
+    ./obs-studio
+    ./openssh
+    ./openssl
+    ./p7zip
+    ./python
+    ./steam
+    ./systembuild
+    ./tmux
+    ./tor-browser
+    ./tree
+    ./unzip
+    ./vim
+    ./wezterm
+    ./wget
+    ./winbox
+    ./wine
+    ./zip
+  ];
+}

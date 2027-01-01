@@ -1,5 +1,5 @@
 {
-  description = "Nixos config flake";
+  description = "NixOS and nix-darwin system configurations";
 
   nixConfig = {
     extra-substituters = [
@@ -17,16 +17,17 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     hyprland.url = "github:hyprwm/Hyprland";
+
     musnix.url = "github:musnix/musnix";
 
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-25.11";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
       flake = false;
@@ -35,86 +36,112 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    aspect = {
+      url = "github:aspect-build/homebrew-aspect";
+      flake = false;
+    };
   };
 
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      nix-darwin,
-      nix-homebrew,
-      homebrew-cask,
-      homebrew-core,
-      ...
-    }:
+    inputs@{ nixpkgs, nix-darwin, ... }:
+    let
+      # What every module can take as an argument. `isLinux`, `isDarwin` and
+      # `distro` are arguments rather than options so that `imports` can depend
+      # on them: NixOS and nix-darwin don't have the same options. A module can't
+      # use its own `pkgs.stdenv` for that: `pkgs` is made from the configuration,
+      # so which options it sets can't depend on `pkgs` (infinite recursion).
+      specialArgs =
+        {
+          hostName,
+          system,
+          distro,
+          uses,
+          username,
+        }:
+        {
+          inherit
+            inputs
+            hostName
+            distro
+            uses
+            username
+            ;
+          inherit (nixpkgs.legacyPackages.${system}.stdenv) isLinux isDarwin;
+          pkgs-unstable = import inputs.nixpkgs-unstable { inherit system; };
+        };
+
+      mkNixos =
+        hostName:
+        {
+          uses,
+          system ? "x86_64-linux",
+          username ? "esauder",
+        }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = specialArgs {
+            inherit
+              hostName
+              system
+              uses
+              username
+              ;
+            distro = "nixos";
+          };
+          modules = [
+            ./platforms/nixos/configuration.nix
+            ./hosts/${hostName}/configuration.nix
+          ];
+        };
+
+      mkDarwin =
+        hostName:
+        {
+          uses,
+          system ? "aarch64-darwin",
+          username ? "esauder",
+        }:
+        nix-darwin.lib.darwinSystem {
+          inherit system;
+          specialArgs = specialArgs {
+            inherit
+              hostName
+              system
+              uses
+              username
+              ;
+            distro = "darwin";
+          };
+          modules = [
+            ./platforms/darwin/configuration.nix
+            ./hosts/${hostName}/configuration.nix
+          ];
+        };
+    in
     {
-      nixosConfigurations = {
-        dt-thinker-gear =
-          let
-            system = "x86_64-linux";
-          in
-          nixpkgs.lib.nixosSystem {
-            inherit system;
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import inputs.nixpkgs-unstable {
-                inherit system;
-              };
-            };
-            modules = [
-              inputs.musnix.nixosModules.musnix
-              ./hosts/dt-thinker-gear/configuration.nix
-            ];
-          };
-        dt-captive-snack =
-          let
-            system = "x86_64-linux";
-          in
-          nixpkgs.lib.nixosSystem {
-            inherit system;
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import inputs.nixpkgs-unstable {
-                inherit system;
-              };
-            };
-            modules = [
-              inputs.musnix.nixosModules.musnix
-              ./hosts/dt-captive-snack/configuration.nix
-            ];
-          };
+      # A machine is its name (also its host name, and its directory in
+      # hosts/) and what it is used for (modules/uses).
+      nixosConfigurations = builtins.mapAttrs mkNixos {
+        dt-thinker-gear.uses = [
+          "desktop"
+          "personal"
+          "development"
+          "audio"
+        ];
+        dt-captive-snack.uses = [
+          "desktop"
+          "personal"
+          "development"
+          "audio"
+        ];
       };
-      darwinConfigurations = {
-        lt-yard-boy =
-          let
-            system = "aarch64-darwin";
-          in
-          nix-darwin.lib.darwinSystem {
-            inherit system;
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import inputs.nixpkgs-unstable {
-                inherit system;
-              };
-            };
-            modules = [
-              nix-homebrew.darwinModules.nix-homebrew
-              {
-                nix-homebrew = {
-                  enable = true;
-                  enableRosetta = true;
-                  user = "esauder";
-                  taps = {
-                    "homebrew/homebrew-core" = homebrew-core;
-                    "homebrew/homebrew-cask" = homebrew-cask;
-                  };
-                  mutableTaps = false;
-                };
-              }
-              ./hosts/lt-yard-boy/configuration.nix
-            ];
-          };
+
+      darwinConfigurations = builtins.mapAttrs mkDarwin {
+        lt-yard-boy.uses = [
+          "desktop"
+          "personal"
+          "development"
+        ];
       };
     };
 }
